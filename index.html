@@ -5,50 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="PushUp">
 <meta name="theme-color" content="#050407">
 <title>PushUp Daily</title>
-<meta name="claude:search" content="A daily push-up challenge app for the iPhone where the goal rises every day. You pick a starting number and a daily increase, then tap a glowing ring to count reps, with streaks, weekly progress and a history chart. Dark black design with neon purple and blue glow, glass cards and particles. Fitness tracker, workout counter, 100 push-up challenge.">
+<meta name="claude:search" content="A daily workout challenge app for the iPhone with a push-up challenge that rises every day and a pull-up challenge that rises every week. You switch challenges at the top like in Duolingo, pick a starting number, then tap a glowing ring to count reps, with streaks, weekly progress and a history chart. Dark black design with neon purple and blue glow, glass cards and particles.">
 <link rel="apple-touch-icon" id="touchIcon" href="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#050407; --card:rgba(16,12,28,.72); --card2:#0E0B18; --line:rgba(139,92,246,.35);
-  --violet:#A855F7; --violet2:#9333EA; --blue:#3B82F6; --blue2:#2563EB;
   --text:#FFFFFF; --muted:#B6B1CF; --lila:#D8B4FE; --sky:#93C5FD;
   --grad:linear-gradient(90deg,#9333EA,#2563EB);
   --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:'Nunito',system-ui,-apple-system,sans-serif;overscroll-behavior:none}
-body{touch-action:manipulation;-webkit-user-select:none;user-select:none;overflow:hidden}
+html{background:#050407}
+html,body{margin:0;height:100%;color:var(--text);font-family:'Nunito',system-ui,-apple-system,sans-serif;overscroll-behavior:none}
+body{background:#050407;touch-action:manipulation;-webkit-user-select:none;user-select:none;overflow:hidden}
 button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:none;touch-action:manipulation}
 #bgfx,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-#bgfx{z-index:0}#fx{z-index:50}
+#bgfx{z-index:0}#fx{z-index:70}
 .blob{position:fixed;border-radius:50%;pointer-events:none;z-index:0}
 .b1{width:360px;height:360px;background:#A855F7;filter:blur(120px);opacity:.42;left:50%;top:60px;transform:translateX(-60%)}
 .b2{width:260px;height:260px;background:#3B82F6;filter:blur(110px);opacity:.38;right:-80px;bottom:140px}
 .b3{width:200px;height:200px;background:#6366F1;filter:blur(100px);opacity:.25;left:-70px;bottom:20px}
 
-#app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
-.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(var(--safe-t) + 20px) 20px calc(var(--safe-b) + 110px)}
+#app{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column}
+.topfade{position:fixed;left:0;right:0;top:0;height:calc(var(--safe-t) + 14px);background:linear-gradient(#050407 55%,rgba(5,4,7,0));z-index:6;pointer-events:none}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(var(--safe-t) + 16px) 20px calc(var(--safe-b) + 110px)}
+.scroll::-webkit-scrollbar{display:none}
 .view{display:none;flex-direction:column;gap:16px;max-width:480px;margin:0 auto}
 .view.active{display:flex;animation:fadeUp .35s ease both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-.head{display:flex;justify-content:space-between;align-items:center}
-.head small{display:block;font-size:15px;font-weight:700;color:var(--lila)}
-.head h1{margin:2px 0 0;font-size:32px;font-weight:900;letter-spacing:-.5px}
-.pill{display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:999px;border:1.5px solid #8B5CF6;box-shadow:0 0 18px rgba(139,92,246,.45),inset 0 0 12px rgba(59,130,246,.15);font-weight:900;font-size:16px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.switcher{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px 0 6px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:16px;font-weight:900}
+.switcher .ico{width:32px;height:32px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center}
+.switcher .chev{transition:transform .25s}
+.switcher.open .chev{transform:rotate(180deg)}
+.pill{display:flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #8B5CF6;box-shadow:0 0 18px rgba(139,92,246,.45),inset 0 0 12px rgba(59,130,246,.15);font-weight:900;font-size:16px}
+.head h1{margin:0;font-size:34px;font-weight:900;letter-spacing:-.5px;line-height:1.1}
+.head small{display:block;font-size:15px;font-weight:700;color:var(--lila);margin-top:2px}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:18px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
 .hero{border-radius:34px;padding:22px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 0 44px rgba(124,58,237,.22),0 0 80px rgba(37,99,235,.10)}
 .ringBtn{position:relative;width:228px;height:228px;border-radius:50%;transition:transform .12s ease}
 .ringBtn:active{transform:scale(.96)}
 .ringBtn svg{position:absolute;inset:0}
-.ringBtn .glowFill{position:absolute;inset:34px;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(139,92,246,.22),rgba(37,99,235,.06) 70%,transparent);transition:opacity .3s}
+.ringBtn .glowFill{position:absolute;inset:34px;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(139,92,246,.22),rgba(37,99,235,.06) 70%,transparent)}
 .ringInner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 #count{font-size:64px;font-weight:900;line-height:1;text-shadow:0 0 22px rgba(168,85,247,.7),0 0 40px rgba(59,130,246,.35)}
 #of{font-size:15px;font-weight:800;color:var(--lila);margin-top:4px}
@@ -68,7 +74,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 .stat{background:var(--card2);border:1px solid var(--line);border-radius:22px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .stat b{font-size:26px;font-weight:900;background:linear-gradient(90deg,#D8B4FE,#93C5FD);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{font-size:12px;font-weight:800;color:var(--muted)}
-
 .week{display:flex;justify-content:space-between}
 .wd{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--muted)}
 .dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,.14)}
@@ -85,7 +90,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 .tomorrow b{display:block;font-size:17px;font-weight:900}
 .tomorrow span{font-size:13px;font-weight:700;color:var(--muted)}
 
-/* history */
 .chart{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:6px}
 .bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
 .barTrack{width:100%;max-width:18px;border-radius:8px;background:rgba(255,255,255,.07);position:relative;overflow:hidden}
@@ -102,12 +106,12 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 .chk.no{border:1.5px solid rgba(255,255,255,.18)}
 .empty{font-size:14px;font-weight:700;color:var(--muted);text-align:center;padding:16px 0}
 
-/* settings */
 .setLabel{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
 .stepper{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .stepper button{width:54px;height:54px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(139,92,246,.4);font-size:26px;font-weight:900}
 .stepper input{flex:1;min-width:0;height:54px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(96,165,250,.35);color:#fff;text-align:center;font-family:inherit;font-size:28px;font-weight:900;outline:none;-webkit-user-select:text;user-select:text}
 .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.chips.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .chip{height:46px;border-radius:15px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font-size:16px;font-weight:900}
 .chip.on{background:var(--grad);border-color:transparent;box-shadow:0 0 16px rgba(99,102,241,.5)}
 .preview{margin-top:12px;font-size:14px;font-weight:700;color:var(--muted);line-height:1.5}
@@ -120,24 +124,43 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 .danger{width:100%;height:54px;border-radius:18px;border:1px solid rgba(248,113,113,.5);color:#FCA5A5;font-size:16px;font-weight:900;background:rgba(248,113,113,.06)}
 .tip{font-size:13px;font-weight:700;color:var(--muted);text-align:center;line-height:1.5;padding:0 10px}
 
-/* nav */
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--safe-b) + 14px);z-index:10;width:calc(100% - 40px);max-width:440px;height:68px;border-radius:26px;background:rgba(14,11,24,.82);border:1px solid var(--line);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;justify-content:space-around;align-items:center}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--safe-b) + 12px);z-index:10;width:calc(100% - 40px);max-width:440px;height:68px;border-radius:26px;background:rgba(14,11,24,.85);border:1px solid var(--line);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;justify-content:space-around;align-items:center}
 nav button{width:60px;height:46px;border-radius:16px;display:flex;align-items:center;justify-content:center;transition:background .2s,box-shadow .2s}
 nav button svg{stroke:var(--muted)}
 nav button.on{background:var(--grad);box-shadow:0 0 16px rgba(99,102,241,.55)}
 nav button.on svg{stroke:#fff}
+html.gapfix nav{bottom:8px}
+html.gapfix .scroll{padding-bottom:96px}
 
-/* toast */
-#toast{position:fixed;left:50%;top:calc(var(--safe-t) + 14px);transform:translate(-50%,-140%);z-index:60;padding:14px 20px;border-radius:20px;background:rgba(14,11,24,.92);border:1px solid rgba(147,197,253,.5);box-shadow:0 0 30px rgba(99,102,241,.5);font-weight:900;font-size:16px;transition:transform .45s cubic-bezier(.2,.9,.2,1.2);white-space:nowrap}
+#toast{position:fixed;left:50%;top:calc(var(--safe-t) + 12px);transform:translate(-50%,-160%);z-index:80;padding:14px 20px;border-radius:20px;background:rgba(14,11,24,.94);border:1px solid rgba(147,197,253,.5);box-shadow:0 0 30px rgba(99,102,241,.5);font-weight:900;font-size:16px;transition:transform .45s cubic-bezier(.2,.9,.2,1.2);white-space:nowrap}
 #toast.show{transform:translate(-50%,0)}
+
+/* challenge sheet */
+#sheetWrap{position:fixed;inset:0;z-index:30;display:none}
+#sheetWrap.show{display:block}
+#sheetBg{position:absolute;inset:0;background:rgba(5,4,7,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:fadeIn .2s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+#sheet{position:absolute;left:16px;right:16px;top:calc(var(--safe-t) + 68px);max-width:448px;margin:0 auto;background:rgba(16,12,28,.95);border:1px solid var(--line);border-radius:28px;padding:10px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(124,58,237,.25);animation:drop .28s cubic-bezier(.2,.9,.2,1.1) both;transform-origin:top left}
+@keyframes drop{from{opacity:0;transform:translateY(-12px) scale(.96)}to{opacity:1;transform:none}}
+.chRow{width:100%;display:flex;align-items:center;gap:14px;padding:12px;border-radius:20px;text-align:left}
+.chRow.on{background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.45)}
+.chRow .ico{width:50px;height:50px;border-radius:16px;background:var(--grad);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 16px rgba(99,102,241,.45)}
+.chRow .ico.off{background:rgba(255,255,255,.07);box-shadow:none;border:1px dashed rgba(255,255,255,.25)}
+.chRow .t{flex:1;min-width:0}
+.chRow .t b{display:block;font-size:17px;font-weight:900}
+.chRow .t span{font-size:13px;font-weight:700;color:var(--muted)}
+.chRow .add{font-size:13px;font-weight:900;color:var(--sky);padding:6px 10px;border-radius:999px;border:1px solid rgba(147,197,253,.45)}
 
 /* onboarding + modal */
 .overlay{position:fixed;inset:0;z-index:40;display:none;background:rgba(5,4,7,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .overlay.show{display:flex}
-#onboard{background:radial-gradient(circle at 25% 12%,rgba(168,85,247,.38),transparent 55%),radial-gradient(circle at 95% 85%,rgba(59,130,246,.32),transparent 50%),#050407;backdrop-filter:none;-webkit-backdrop-filter:none;flex-direction:column;overflow-y:auto;padding:calc(var(--safe-t) + 30px) 24px calc(var(--safe-b) + 24px)}
+#onboard{background:radial-gradient(circle at 25% 12%,rgba(168,85,247,.38),transparent 55%),radial-gradient(circle at 95% 85%,rgba(59,130,246,.32),transparent 50%),#050407;backdrop-filter:none;-webkit-backdrop-filter:none;flex-direction:column;overflow-y:auto;padding:calc(var(--safe-t) + 24px) 24px calc(var(--safe-b) + 24px)}
+html.gapfix #onboard{padding-bottom:20px}
+.obClose{position:absolute;right:18px;top:calc(var(--safe-t) + 16px);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);display:none;align-items:center;justify-content:center;z-index:2}
+.obClose.show{display:flex}
 .obStep{display:none;flex:1;flex-direction:column;gap:18px;max-width:440px;width:100%;margin:0 auto}
 .obStep.active{display:flex;animation:fadeUp .4s ease both}
-.obStep h2{margin:0;font-size:36px;font-weight:900;line-height:1.1;letter-spacing:-.5px}
+.obStep h2{padding-right:44px;margin:0;font-size:36px;font-weight:900;line-height:1.1;letter-spacing:-.5px}
 .gradText{background:linear-gradient(90deg,#C084FC,#60A5FA);-webkit-background-clip:text;background-clip:text;color:transparent}
 .obStep p{margin:0;font-size:17px;font-weight:700;color:var(--muted);line-height:1.45}
 .obBottom{margin-top:auto;display:flex;flex-direction:column;gap:12px}
@@ -151,27 +174,34 @@ nav button.on svg{stroke:#fff}
 .modal h3{margin:0;font-size:21px;font-weight:900}
 .modal p{margin:0;font-size:15px;font-weight:700;color:var(--muted);line-height:1.45}
 .modal .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media (prefers-reduced-motion: reduce){.view.active,.obStep.active{animation:none}#ringArc{transition:none}}
+#probe{position:fixed;top:0;left:0;width:0;height:0;padding-top:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none}
+@media (prefers-reduced-motion: reduce){.view.active,.obStep.active,#sheet,#sheetBg{animation:none}#ringArc{transition:none}}
 </style>
 </head>
 <body>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 <canvas id="bgfx"></canvas>
+<div id="probe"></div>
 
 <div id="app">
+  <div class="topfade"></div>
   <div class="scroll" id="scroller">
     <!-- HOME -->
     <section class="view active" id="v-home">
-      <div class="head">
-        <div><small id="greet">Hallo</small><h1 id="dayTitle">Tag 1</h1></div>
+      <div class="top">
+        <button class="switcher" id="switchBtn" aria-label="Challenge wechseln">
+          <span class="ico" id="swIco"></span><span id="swName">Liegestütze</span>
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B6B1CF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
         <div class="pill" aria-label="Streak">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>
           <span id="streakPill">0</span>
         </div>
       </div>
+      <div class="head"><h1 id="dayTitle">Tag 1</h1><small id="daySub">+1 pro Tag</small></div>
 
       <div class="card hero">
-        <button class="ringBtn" id="ringBtn" aria-label="Eine Liegestütze zählen">
+        <button class="ringBtn" id="ringBtn" aria-label="Eine Wiederholung zählen">
           <div class="glowFill"></div>
           <svg width="228" height="228" viewBox="0 0 228 228" aria-hidden="true">
             <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A855F7"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs>
@@ -181,7 +211,7 @@ nav button.on svg{stroke:#fff}
           <div class="ringInner"><span id="count">0</span><span id="of">von 1</span></div>
         </button>
         <div id="statusText">Los geht's!</div>
-        <div class="hint">Tippe auf den Ring – oder mit der Nase</div>
+        <div class="hint" id="hint">Tippe auf den Ring – oder mit der Nase</div>
         <div class="ctrl">
           <button class="btn ghost" id="minusBtn" aria-label="Eine abziehen">−1</button>
           <button class="btn ghost" id="plus5Btn" aria-label="Fünf dazu">+5</button>
@@ -205,13 +235,13 @@ nav button.on svg{stroke:#fff}
 
       <div class="card tomorrow">
         <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17l5-5 5 5M7 11l5-5 5 5"/></svg></div>
-        <div><b id="tomorrowText">Morgen: 2 Liegestütze</b><span id="tomorrowSub">Jeden Tag ein bisschen mehr</span></div>
+        <div><b id="tomorrowText">Morgen: 2</b><span id="tomorrowSub"></span></div>
       </div>
     </section>
 
     <!-- HISTORY -->
     <section class="view" id="v-hist">
-      <div class="head"><div><small>Deine Challenge</small><h1>Verlauf</h1></div></div>
+      <div class="head"><small id="histCh" style="margin:0 0 2px">Liegestütze</small><h1>Verlauf</h1></div>
       <div class="card">
         <div class="row" style="margin-bottom:8px"><h3>Letzte 14 Tage</h3><span class="sub" id="chartSub"></span></div>
         <div class="chart" id="chart"></div>
@@ -221,9 +251,9 @@ nav button.on svg{stroke:#fff}
 
     <!-- SETTINGS -->
     <section class="view" id="v-set">
-      <div class="head"><div><small>Anpassen</small><h1>Einstellungen</h1></div></div>
+      <div class="head"><small id="setCh" style="margin:0 0 2px">Liegestütze</small><h1>Einstellungen</h1></div>
       <div class="card">
-        <div class="setLabel">Startwert (Tag 1)</div>
+        <div class="setLabel" id="sLabel">Startwert (Tag 1)</div>
         <div class="stepper">
           <button id="sMinus" aria-label="Startwert verringern">−</button>
           <input id="sInput" type="number" inputmode="numeric" min="0" max="500" aria-label="Startwert">
@@ -232,7 +262,7 @@ nav button.on svg{stroke:#fff}
         <div class="chips" id="sChips"></div>
       </div>
       <div class="card">
-        <div class="setLabel">Steigerung pro Tag</div>
+        <div class="setLabel" id="iLabel">Steigerung pro Tag</div>
         <div class="chips" id="iChips"></div>
         <div class="preview" id="setPreview"></div>
       </div>
@@ -251,17 +281,21 @@ nav button.on svg{stroke:#fff}
   </nav>
 </div>
 
+<!-- CHALLENGE SWITCHER -->
+<div id="sheetWrap"><div id="sheetBg"></div><div id="sheet" role="dialog" aria-label="Challenges"></div></div>
+
 <!-- ONBOARDING -->
 <div class="overlay" id="onboard">
+  <button class="obClose" id="obClose" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="obStep active" data-step="0">
-    <div class="logo"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A855F7"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs><circle cx="32" cy="32" r="24" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7"/><circle cx="32" cy="32" r="24" fill="none" stroke="url(#lg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="110 151" transform="rotate(-90 32 32)"/><path d="M26 32h12M32 26v12" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></div>
-    <h2>PushUp <span class="gradText">Daily</span></h2>
-    <p>Jeden Tag ein paar Liegestütze mehr. Bleib dran, bau deinen Streak auf und werde jeden Tag stärker.</p>
+    <div class="logo" id="obLogo"></div>
+    <h2 id="obTitle">PushUp <span class="gradText">Daily</span></h2>
+    <p id="obIntro"></p>
     <div class="obBottom"><div class="dots"><i class="on"></i><i></i><i></i></div><button class="big" data-next>Los geht's</button></div>
   </div>
   <div class="obStep" data-step="1">
     <h2>Womit willst du <span class="gradText">starten?</span></h2>
-    <p>So viele Liegestütze machst du an Tag 1.</p>
+    <p id="obStartText"></p>
     <div class="card">
       <div class="stepper">
         <button id="oMinus" aria-label="Startwert verringern">−</button>
@@ -274,8 +308,8 @@ nav button.on svg{stroke:#fff}
     <div class="obBottom"><div class="dots"><i></i><i class="on"></i><i></i></div><button class="big" data-next>Weiter</button><button class="link" data-back>Zurück</button></div>
   </div>
   <div class="obStep" data-step="2">
-    <h2>Wie viel <span class="gradText">mehr</span> pro Tag?</h2>
-    <p>Jeden Tag kommen so viele Liegestütze dazu.</p>
+    <h2 id="obIncTitle">Wie viel <span class="gradText">mehr</span> pro Tag?</h2>
+    <p id="obIncText"></p>
     <div class="card">
       <div class="chips" id="oIncChips"></div>
       <div class="preview" id="oIncPrev"></div>
@@ -287,8 +321,8 @@ nav button.on svg{stroke:#fff}
 <!-- RESET MODAL -->
 <div class="overlay" id="resetModal">
   <div class="modal">
-    <h3>Challenge neu starten?</h3>
-    <p>Dein Verlauf, Streak und Rekord werden gelöscht. Danach legst du den Startwert neu fest.</p>
+    <h3 id="resetTitle">Challenge neu starten?</h3>
+    <p>Verlauf, Streak und Rekord dieser Challenge werden gelöscht. Danach legst du den Startwert neu fest.</p>
     <div class="two"><button class="btn ghost" id="resetNo">Abbrechen</button><button class="btn main" id="resetYes" style="background:linear-gradient(90deg,#DC2626,#9333EA)">Neu starten</button></div>
   </div>
 </div>
@@ -300,13 +334,33 @@ nav button.on svg{stroke:#fff}
 (function(){
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
-const KEY='pushupDaily.v1', C=603.19;
+const KEY='pushupDaily.v2', OLD='pushupDaily.v1', C=603.19;
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- storage ---------- */
+/* ---------- challenge types ---------- */
+const ICON={
+  push:(s,c)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="'+(c||'#fff')+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="8.5" r="2"/><path d="M7.5 10.2L20 13.5M9.5 10.8l-.8 5.2M20 13.5V17M3 20h18"/></svg>',
+  pull:(s,c)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="'+(c||'#fff')+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18"/><path d="M7.5 4v3.5L10 10M16.5 4v3.5L14 10"/><circle cx="12" cy="9" r="2"/><path d="M12 11.5v5.5M12 17l-2.5 4M12 17l2.5 4"/></svg>'
+};
+const DEFS={
+  push:{name:'Liegestütze',one:'Liegestütze',many:'Liegestütze',mode:'day',per:'Tag',incs:[1,2,3,5],starts:[0,10,20,40],
+    intro:'Jeden Tag ein paar Liegestütze mehr. Bleib dran, bau deinen Streak auf und werde jeden Tag stärker.',
+    startText:'So viele Liegestütze machst du an Tag 1.',incText:'Jeden Tag kommen so viele Liegestütze dazu.'},
+  pull:{name:'Klimmzüge',one:'Klimmzug',many:'Klimmzüge',mode:'week',per:'Woche',incs:[1,2],starts:[0,3,5,10],
+    intro:'Jede Woche ein Klimmzug mehr. Die ganze Woche machst du jeden Tag gleich viele – nächste Woche einen mehr.',
+    startText:'So viele Klimmzüge machst du jeden Tag in Woche 1.',incText:'Alle 7 Tage startet eine neue Woche – dann kommen so viele Klimmzüge pro Tag dazu.'}
+};
+const ORDER=['push','pull'];
+const unit=(n,t)=>n===1?DEFS[t].one:DEFS[t].many;
+
+/* ---------- storage (alte Daten werden übernommen) ---------- */
 let S=load();
-function load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null}catch(e){return null}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r);const o=localStorage.getItem(OLD);if(o){const x=JSON.parse(o);return{v:2,active:'push',sound:x.sound!==false,ch:{push:{startDate:x.startDate,start:x.start,inc:x.inc,log:x.log||{}}}}}}catch(e){}return null}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(!S)S={v:2,active:'push',sound:true,ch:{}};
+S.ch=S.ch||{};
+const cur=()=>S.ch[S.active];
+const T=()=>S.active;
 
 /* ---------- dates ---------- */
 const pad=n=>String(n).padStart(2,'0');
@@ -315,162 +369,192 @@ const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const today=()=>ds(new Date());
 const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
 const addDays=(s,k)=>{const d=parse(s);d.setDate(d.getDate()+k);return ds(d)};
+const monday=s=>addDays(s,-((parse(s).getDay()+6)%7));
 const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
 const MO=['Jan','Feb','März','Apr','Mai','Juni','Juli','Aug','Sep','Okt','Nov','Dez'];
 const nice=s=>{const d=parse(s);return WD[d.getDay()]+', '+d.getDate()+'. '+MO[d.getMonth()]};
 
-/* ---------- challenge logic ---------- */
-const baseOf=(start,inc)=>start===0?inc:start;           // Start 0 → Tag 1 = 1 Steigerung
+/* ---------- logic ---------- */
+const baseOf=(start,inc)=>start===0?inc:start;
+// n = Tag (Liegestütze) bzw. Woche (Klimmzüge), ab 1
 const targetN=(n,start,inc)=>baseOf(start,inc)+(n-1)*inc;
-const dayNum=d=>diff(S.startDate,d)+1;
-const target=d=>{const n=dayNum(d);return n<1?0:targetN(n,S.start,S.inc)};
-const count=d=>S.log[d]||0;
-const isDone=d=>{const t=target(d);return t>0&&count(d)>=t};
-function streak(){let d=today();if(!isDone(d))d=addDays(d,-1);let n=0;while(diff(S.startDate,d)>=0&&isDone(d)){n++;d=addDays(d,-1)}return n}
-function best(){let b=0,c=0,d=S.startDate;const t=today();while(diff(d,t)>=0){if(isDone(d)){c++;if(c>b)b=c}else if(d!==t){c=0}d=addDays(d,1)}return b}
-const total=()=>Object.values(S.log).reduce((a,b)=>a+b,0);
+function dayNum(c,d){return diff(c.startDate,d)+1}
+function weekNum(c,d){return Math.floor(diff(c.startDate,d)/7)+1}  // Woche = 7-Tage-Block ab Start
+function target(t,c,d){if(diff(c.startDate,d)<0)return 0;const n=DEFS[t].mode==='week'?weekNum(c,d):dayNum(c,d);return targetN(n,c.start,c.inc)}
+const count=(c,d)=>c.log[d]||0;
+const isDone=(t,c,d)=>{const g=target(t,c,d);return g>0&&count(c,d)>=g};
+function streak(t,c){let d=today();if(!isDone(t,c,d))d=addDays(d,-1);let n=0;while(diff(c.startDate,d)>=0&&isDone(t,c,d)){n++;d=addDays(d,-1)}return n}
+function best(t,c){let b=0,k=0,d=c.startDate;const td=today();while(diff(d,td)>=0){if(isDone(t,c,d)){k++;if(k>b)b=k}else if(d!==td){k=0}d=addDays(d,1)}return b}
+const total=c=>Object.values(c.log).reduce((a,b)=>a+b,0);
 
 /* ---------- sound ---------- */
 let ac=null;
-function tone(f,dur,delay,vol){if(!S||!S.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t0=ac.currentTime+(delay||0),o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol||.16,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+dur+.03)}catch(e){}}
+function tone(f,dur,delay,vol){if(!S.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t0=ac.currentTime+(delay||0),o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol||.16,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+dur+.03)}catch(e){}}
 const blip=()=>tone(620+Math.random()*80,.07,0,.14);
 const fanfare=()=>{tone(523,.18,0);tone(659,.18,.1);tone(784,.22,.2);tone(1046,.35,.32,.12)};
-const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
 
 /* ---------- render ---------- */
-function greeting(){const h=new Date().getHours();return h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend'}
-function render(){if(!S)return;renderHome();renderHist();renderSet()}
+function render(){if(!cur())return;renderHome();renderHist();renderSet()}
 function renderHome(){
-  const d=today(),n=dayNum(d),t=target(d),c=count(d),done=c>=t;
-  $('#greet').textContent=greeting();
-  $('#dayTitle').textContent='Tag '+n;
-  $('#count').textContent=c;
-  $('#of').textContent='von '+t;
-  $('#ringArc').style.strokeDashoffset=C*(1-Math.min(1,t?c/t:0));
-  $('#statusText').textContent=done?(c>t?'Geschafft! +'+(c-t)+' extra':'Geschafft für heute!'):(c===0?t+' Liegestütze heute':'Noch '+(t-c)+' Liegestütze');
-  const db=$('#doneBtn');db.classList.toggle('done',done);$('#doneLabel').textContent=done?'Erledigt':'Fertig';
-  const st=streak();
-  $('#streakPill').textContent=st;$('#stStreak').textContent=st;
-  $('#stTotal').textContent=total();$('#stBest').textContent=best();
-  $('#tomorrowText').textContent='Morgen: '+(t+S.inc)+' Liegestütze';
-  $('#tomorrowSub').textContent='+'+S.inc+' pro Tag · in 7 Tagen: '+(t+7*S.inc);
-  // week
-  const wd=(new Date().getDay()+6)%7, mon=addDays(d,-wd);let html='',cnt=0;
+  const t=T(),c=cur(),D=DEFS[t],d=today(),g=target(t,c,d),n=count(c,d),done=n>=g;
+  $('#swIco').innerHTML=ICON[t](18);$('#swName').textContent=D.name;
+  if(D.mode==='week'){$('#dayTitle').textContent='Woche '+weekNum(c,d);$('#daySub').textContent='Tag '+dayNum(c,d)+' · jeden Tag '+g+' '+unit(g,t)}
+  else{$('#dayTitle').textContent='Tag '+dayNum(c,d);$('#daySub').textContent='+'+c.inc+' '+unit(c.inc,t)+' pro Tag'}
+  $('#count').textContent=n;$('#of').textContent='von '+g;
+  $('#ringArc').style.strokeDashoffset=C*(1-Math.min(1,g?n/g:0));
+  $('#statusText').textContent=done?(n>g?'Geschafft! +'+(n-g)+' extra':'Geschafft für heute!'):(n===0?g+' '+unit(g,t)+' heute':'Noch '+(g-n)+' '+unit(g-n,t));
+  $('#doneBtn').classList.toggle('done',done);$('#doneLabel').textContent=done?'Erledigt':'Fertig';
+  const st=streak(t,c);$('#streakPill').textContent=st;$('#stStreak').textContent=st;
+  $('#stTotal').textContent=total(c);$('#stBest').textContent=best(t,c);
+  if(D.mode==='week'){
+    const left=6-((dayNum(c,d)-1)%7);
+    if(left===0){$('#tomorrowText').textContent='Ab morgen: '+(g+c.inc)+' pro Tag';$('#tomorrowSub').textContent='Neue Woche · +'+c.inc+' '+unit(c.inc,t)}
+    else{$('#tomorrowText').textContent='Morgen: '+g+' '+unit(g,t);$('#tomorrowSub').textContent='Noch '+left+(left===1?' Tag':' Tage')+' diese Woche · dann '+(g+c.inc)+' pro Tag'}
+  }else{$('#tomorrowText').textContent='Morgen: '+(g+c.inc)+' '+unit(g+c.inc,t);$('#tomorrowSub').textContent='+'+c.inc+' pro Tag · in 7 Tagen: '+(g+7*c.inc)}
+  const mon=monday(d);let html='',cnt=0;
   const check='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
   for(let i=0;i<7;i++){const x=addDays(mon,i),rel=diff(d,x);let cls='dot',inner='';
-    if(diff(S.startDate,x)<0)cls+=' off';
-    else if(isDone(x)){cls+=' done';inner=check;cnt++}
+    if(diff(c.startDate,x)<0)cls+=' off';
+    else if(isDone(t,c,x)){cls+=' done';inner=check;cnt++}
     else if(rel===0)cls+=' today';
     else if(rel<0)cls+=' miss';
     html+='<div class="wd'+(rel===0?' isToday':'')+'"><div class="'+cls+'">'+inner+'</div>'+['Mo','Di','Mi','Do','Fr','Sa','So'][i]+'</div>'}
   $('#week').innerHTML=html;$('#weekSub').textContent=cnt+' von 7';
 }
 function renderHist(){
-  const t=today();let days=[];for(let i=13;i>=0;i--){const x=addDays(t,-i);if(diff(S.startDate,x)>=0)days.push(x)}
-  const max=Math.max(1,...days.map(x=>Math.max(target(x),count(x))));
-  $('#chart').innerHTML=days.map(x=>{const tg=target(x),c=count(x),h=Math.round(tg/max*120),f=tg?Math.min(1,c/tg):0;return '<div class="bar"><div class="barTrack" style="height:'+Math.max(8,h)+'px"><div class="barFill" style="height:'+Math.round(f*100)+'%"></div></div><small>'+parse(x).getDate()+'</small></div>'}).join('')||'<div class="empty">Noch keine Tage</div>';
-  const doneDays=days.filter(isDone).length;$('#chartSub').textContent=doneDays+' / '+days.length+' geschafft';
-  let list='',x=t,k=0;
-  while(diff(S.startDate,x)>=0&&k<90){const tg=target(x),c=count(x),ok=isDone(x);
-    list+='<div class="item"><div class="l"><b>'+(x===t?'Heute':nice(x))+'</b><span>Tag '+dayNum(x)+'</span></div><div class="r">'+c+' / '+tg+'<div class="chk '+(ok?'ok':'no')+'">'+(ok?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>':'')+'</div></div></div>';
+  const t=T(),c=cur(),D=DEFS[t],td=today();$('#histCh').textContent=D.name;
+  const days=[];for(let i=13;i>=0;i--){const x=addDays(td,-i);if(diff(c.startDate,x)>=0)days.push(x)}
+  const max=Math.max(1,...days.map(x=>Math.max(target(t,c,x),count(c,x))));
+  $('#chart').innerHTML=days.map(x=>{const g=target(t,c,x),n=count(c,x),h=Math.round(g/max*120),f=g?Math.min(1,n/g):0;return '<div class="bar"><div class="barTrack" style="height:'+Math.max(8,h)+'px"><div class="barFill" style="height:'+Math.round(f*100)+'%"></div></div><small>'+parse(x).getDate()+'</small></div>'}).join('')||'<div class="empty">Noch keine Tage</div>';
+  $('#chartSub').textContent=days.filter(x=>isDone(t,c,x)).length+' / '+days.length+' geschafft';
+  let list='',x=td,k=0;
+  while(diff(c.startDate,x)>=0&&k<90){const g=target(t,c,x),n=count(c,x),ok=isDone(t,c,x);
+    const sub=D.mode==='week'?'Woche '+weekNum(c,x)+' · Tag '+dayNum(c,x):'Tag '+dayNum(c,x);
+    list+='<div class="item"><div class="l"><b>'+(x===td?'Heute':nice(x))+'</b><span>'+sub+'</span></div><div class="r">'+n+' / '+g+'<div class="chk '+(ok?'ok':'no')+'">'+(ok?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>':'')+'</div></div></div>';
     x=addDays(x,-1);k++}
   $('#histList').innerHTML=list||'<div class="empty">Noch nichts eingetragen</div>';
 }
-const START_CHIPS=[0,10,20,40], INC_CHIPS=[1,2,3,5];
-function chips(el,vals,cur,fmt,onPick){el.innerHTML=vals.map(v=>'<button class="chip'+(v===cur?' on':'')+'" data-v="'+v+'">'+fmt(v)+'</button>').join('');el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{blip();onPick(+b.dataset.v)})}
+function chips(el,vals,curV,fmt,onPick){el.classList.toggle('two',vals.length===2);el.innerHTML=vals.map(v=>'<button class="chip'+(v===curV?' on':'')+'" data-v="'+v+'">'+fmt(v)+'</button>').join('');el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{blip();onPick(+b.dataset.v)})}
+function previewText(t,start,inc){const D=DEFS[t];
+  if(D.mode==='week')return 'Woche 1: <b>'+targetN(1,start,inc)+'</b> · Woche 4: <b>'+targetN(4,start,inc)+'</b> · Woche 12: <b>'+targetN(12,start,inc)+'</b> · Woche 52: <b>'+targetN(52,start,inc)+'</b> <span style="opacity:.8">(jeden Tag)</span>';
+  return 'Tag 1: <b>'+targetN(1,start,inc)+'</b> · Tag 7: <b>'+targetN(7,start,inc)+'</b> · Tag 30: <b>'+targetN(30,start,inc)+'</b> · Tag 100: <b>'+targetN(100,start,inc)+'</b>'}
 function renderSet(){
-  if(document.activeElement!==$('#sInput'))$('#sInput').value=S.start;
-  chips($('#sChips'),START_CHIPS,S.start,v=>v,v=>{S.start=v;save();render()});
-  chips($('#iChips'),INC_CHIPS,S.inc,v=>'+'+v,v=>{S.inc=v;save();render()});
-  const n=dayNum(today());
-  $('#setPreview').innerHTML='Tag 1: <b>'+targetN(1,S.start,S.inc)+'</b> · Heute (Tag '+n+'): <b>'+targetN(n,S.start,S.inc)+'</b> · Tag 30: <b>'+targetN(30,S.start,S.inc)+'</b>';
+  const t=T(),c=cur(),D=DEFS[t];
+  $('#setCh').textContent=D.name;
+  $('#sLabel').textContent=D.mode==='week'?'Startwert (Woche 1, pro Tag)':'Startwert (Tag 1)';
+  $('#iLabel').textContent='Steigerung pro '+D.per;
+  if(document.activeElement!==$('#sInput'))$('#sInput').value=c.start;
+  chips($('#sChips'),D.starts,c.start,v=>v,v=>{c.start=v;save();render()});
+  chips($('#iChips'),D.incs,c.inc,v=>'+'+v,v=>{c.inc=v;save();render()});
+  $('#setPreview').innerHTML=previewText(t,c.start,c.inc);
   $('#soundSw').classList.toggle('on',!!S.sound);
+  $('#resetBtn').textContent=(t==='pull'?'Klimmzug':'Liegestütz')+'-Challenge neu starten';
 }
 function clampStart(v){v=parseInt(v,10);if(isNaN(v))v=0;return Math.max(0,Math.min(500,v))}
-$('#sMinus').onclick=()=>{blip();S.start=clampStart(S.start-1);save();render()};
-$('#sPlus').onclick=()=>{blip();S.start=clampStart(S.start+1);save();render()};
-$('#sInput').oninput=e=>{S.start=clampStart(e.target.value);save();renderHome();renderHist();renderSet()};
+$('#sMinus').onclick=()=>{blip();cur().start=clampStart(cur().start-1);save();render()};
+$('#sPlus').onclick=()=>{blip();cur().start=clampStart(cur().start+1);save();render()};
+$('#sInput').oninput=e=>{cur().start=clampStart(e.target.value);save();renderHome();renderHist();$('#setPreview').innerHTML=previewText(T(),cur().start,cur().inc)};
 $('#sInput').onblur=()=>renderSet();
 $('#soundSw').onclick=()=>{S.sound=!S.sound;save();renderSet();blip()};
 
 /* ---------- counting ---------- */
-function setCount(v){
-  const d=today(),was=isDone(d);
-  S.log[d]=Math.max(0,Math.min(9999,v));save();renderHome();renderHist();
-  if(!was&&isDone(d))celebrate();
-}
+function setCount(v){const t=T(),c=cur(),d=today(),was=isDone(t,c,d);
+  c.log[d]=Math.max(0,Math.min(9999,v));save();renderHome();renderHist();
+  if(!was&&isDone(t,c,d))celebrate()}
 const ringBtn=$('#ringBtn');
-ringBtn.addEventListener('click',e=>{
-  setCount(count(today())+1);blip();buzz();
+ringBtn.addEventListener('click',()=>{
+  setCount(count(cur(),today())+1);blip();
   ringBtn.classList.remove('pulse');void ringBtn.offsetWidth;ringBtn.classList.add('pulse');
-  const r=ringBtn.getBoundingClientRect();pop(r.left+r.width/2,r.top+r.height/2,8,60);
-});
-$('#minusBtn').onclick=()=>{blip();setCount(count(today())-1)};
-$('#plus5Btn').onclick=()=>{blip();setCount(count(today())+5)};
-$('#doneBtn').onclick=()=>{const d=today();if(isDone(d))return;setCount(Math.max(count(d),target(d)))};
-
-function celebrate(){
-  fanfare();
+  const r=ringBtn.getBoundingClientRect();pop(r.left+r.width/2,r.top+r.height/2,8,60)});
+$('#minusBtn').onclick=()=>{blip();setCount(count(cur(),today())-1)};
+$('#plus5Btn').onclick=()=>{blip();setCount(count(cur(),today())+5)};
+$('#doneBtn').onclick=()=>{const t=T(),c=cur(),d=today();if(isDone(t,c,d))return;setCount(Math.max(count(c,d),target(t,c,d)))};
+function celebrate(){fanfare();const t=T(),c=cur();
   const r=ringBtn.getBoundingClientRect();pop(r.left+r.width/2,r.top+r.height/2,RM?20:90,260);
-  const st=streak();toast('Tag '+dayNum(today())+' geschafft!'+(st>1?' · '+st+' Tage Streak':''));
-}
-let toastT;function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+  const st=streak(t,c),lbl=DEFS[t].mode==='week'?DEFS[t].name:'Tag '+dayNum(c,today());
+  toast(lbl+' geschafft!'+(st>1?' · '+st+' Tage Streak':''))}
+let toastT;function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2600)}
 
 /* ---------- navigation ---------- */
-$$('nav button').forEach(b=>b.onclick=()=>{
-  $$('nav button').forEach(x=>x.classList.toggle('on',x===b));
-  $$('.view').forEach(v=>v.classList.remove('active'));
-  $('#v-'+b.dataset.v).classList.add('active');$('#scroller').scrollTop=0;render();
-});
+function goView(v){$$('nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));$$('.view').forEach(x=>x.classList.remove('active'));$('#v-'+v).classList.add('active');$('#scroller').scrollTop=0}
+$$('nav button').forEach(b=>b.onclick=()=>{goView(b.dataset.v);render()});
 
-/* ---------- onboarding ---------- */
-const ob={start:0,inc:1,step:0};
+/* ---------- challenge switcher ---------- */
+function openSheet(){
+  const td=today();
+  $('#sheet').innerHTML=ORDER.map(t=>{const c=S.ch[t],D=DEFS[t];let sub,right='';
+    if(c){const g=target(t,c,td),n=count(c,td);sub=(D.mode==='week'?'Woche '+weekNum(c,td)+' · ':'Tag '+dayNum(c,td)+' · ')+'heute '+n+'/'+g+(isDone(t,c,td)?' · geschafft':'');
+      if(t===T())right='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>'}
+    else{sub=D.mode==='week'?'Jede Woche +1 · noch nicht eingerichtet':'Jeden Tag mehr · noch nicht eingerichtet';right='<span class="add">Einrichten</span>'}
+    return '<button class="chRow'+(c&&t===T()?' on':'')+'" data-t="'+t+'"><span class="ico'+(c?'':' off')+'">'+ICON[t](26)+'</span><span class="t"><b>'+D.name+'</b><span>'+sub+'</span></span>'+right+'</button>'}).join('');
+  $$('#sheet .chRow').forEach(b=>b.onclick=()=>{const t=b.dataset.t;blip();closeSheet();
+    if(S.ch[t]){S.active=t;save();goView('home');render();$('#v-home').classList.remove('active');void $('#v-home').offsetWidth;$('#v-home').classList.add('active')}
+    else showOnboard(t)});
+  $('#sheetWrap').classList.add('show');$('#switchBtn').classList.add('open')}
+function closeSheet(){$('#sheetWrap').classList.remove('show');$('#switchBtn').classList.remove('open')}
+$('#switchBtn').onclick=()=>{blip();$('#sheetWrap').classList.contains('show')?closeSheet():openSheet()};
+$('#sheetBg').onclick=closeSheet;
+
+/* ---------- onboarding (pro Challenge) ---------- */
+const ob={type:'push',start:0,inc:1,step:0};
 function obGo(i){ob.step=i;$$('.obStep').forEach(s=>s.classList.toggle('active',+s.dataset.step===i));obRender()}
-function obRender(){
+function obRender(){const t=ob.type,D=DEFS[t];
   if(document.activeElement!==$('#oInput'))$('#oInput').value=ob.start;
-  chips($('#oChips'),START_CHIPS,ob.start,v=>v,v=>{ob.start=v;obRender()});
-  chips($('#oIncChips'),INC_CHIPS,ob.inc,v=>'+'+v,v=>{ob.inc=v;obRender()});
+  chips($('#oChips'),D.starts,ob.start,v=>v,v=>{ob.start=v;obRender()});
+  chips($('#oIncChips'),D.incs,ob.inc,v=>'+'+v,v=>{ob.inc=v;obRender()});
   const t1=targetN(1,ob.start,ob.inc);
-  $('#oStartPrev').innerHTML=ob.start===0?'Du startest ganz von vorne: Tag 1 = <b>'+t1+'</b>, dann jeden Tag mehr.':'Tag 1 = <b>'+t1+'</b> Liegestütze.';
-  $('#oIncPrev').innerHTML='Tag 1: <b>'+t1+'</b> · Tag 7: <b>'+targetN(7,ob.start,ob.inc)+'</b> · Tag 30: <b>'+targetN(30,ob.start,ob.inc)+'</b> · Tag 100: <b>'+targetN(100,ob.start,ob.inc)+'</b>';
-}
+  $('#oStartPrev').innerHTML=D.mode==='week'
+    ?(ob.start===0?'Du startest ganz von vorne: Woche 1 = <b>'+t1+'</b> pro Tag.':'Woche 1 = jeden Tag <b>'+t1+'</b> '+unit(t1,t)+'.')
+    :(ob.start===0?'Du startest ganz von vorne: Tag 1 = <b>'+t1+'</b>, dann jeden Tag mehr.':'Tag 1 = <b>'+t1+'</b> '+unit(t1,t)+'.');
+  $('#oIncPrev').innerHTML=previewText(t,ob.start,ob.inc)}
+function showOnboard(t){
+  ob.type=t;ob.start=0;ob.inc=1;const D=DEFS[t];
+  $('#obLogo').innerHTML='<div style="width:76px;height:76px;border-radius:24px;background:linear-gradient(135deg,#9333EA,#2563EB);display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(99,102,241,.6)">'+ICON[t](44)+'</div>';
+  $('#obTitle').innerHTML=t==='pull'?'Klimmzug-<span class="gradText">Challenge</span>':(Object.keys(S.ch).length?'Liegestütz-<span class="gradText">Challenge</span>':'PushUp <span class="gradText">Daily</span>');
+  $('#obIntro').textContent=D.intro;$('#obStartText').textContent=D.startText;$('#obIncText').textContent=D.incText;
+  $('#obIncTitle').innerHTML='Wie viel <span class="gradText">mehr</span> pro '+D.per+'?';
+  const other=ORDER.find(x=>x!==t&&S.ch[x]);$('#obClose').classList.toggle('show',!!other);
+  obGo(0);$('#onboard').classList.add('show')}
 $$('[data-next]').forEach(b=>b.onclick=()=>{blip();obGo(ob.step+1)});
 $$('[data-back]').forEach(b=>b.onclick=()=>obGo(ob.step-1));
 $('#oMinus').onclick=()=>{blip();ob.start=clampStart(ob.start-1);obRender()};
 $('#oPlus').onclick=()=>{blip();ob.start=clampStart(ob.start+1);obRender()};
 $('#oInput').oninput=e=>{ob.start=clampStart(e.target.value);obRender()};
 $('#oInput').onblur=()=>obRender();
+$('#obClose').onclick=()=>{$('#onboard').classList.remove('show');if(!S.ch[S.active]){S.active=ORDER.find(x=>S.ch[x]);save()}goView('home');render()};
 $('#obFinish').onclick=()=>{
-  S={startDate:today(),start:ob.start,inc:ob.inc,log:{},sound:true};save();
-  $('#onboard').classList.remove('show');render();fanfare();
-  const r=ringBtn.getBoundingClientRect();pop(r.left+r.width/2,r.top+r.height/2,RM?10:50,200);
-};
-function showOnboard(){ob.start=0;ob.inc=1;obGo(0);$('#onboard').classList.add('show')}
+  S.ch[ob.type]={startDate:today(),start:ob.start,inc:ob.inc,log:{}};S.active=ob.type;save();
+  $('#onboard').classList.remove('show');goView('home');render();fanfare();
+  const r=ringBtn.getBoundingClientRect();pop(r.left+r.width/2,r.top+r.height/2,RM?10:50,200)};
 
 /* ---------- reset ---------- */
-$('#resetBtn').onclick=()=>$('#resetModal').classList.add('show');
+$('#resetBtn').onclick=()=>{$('#resetTitle').textContent=(T()==='pull'?'Klimmzug':'Liegestütz')+'-Challenge neu starten?';$('#resetModal').classList.add('show')};
 $('#resetNo').onclick=()=>$('#resetModal').classList.remove('show');
-$('#resetYes').onclick=()=>{$('#resetModal').classList.remove('show');try{localStorage.removeItem(KEY)}catch(e){}S=null;
-  $$('nav button').forEach((x,i)=>x.classList.toggle('on',i===0));$$('.view').forEach(v=>v.classList.remove('active'));$('#v-home').classList.add('active');showOnboard()};
+$('#resetYes').onclick=()=>{$('#resetModal').classList.remove('show');const t=T();delete S.ch[t];save();goView('home');showOnboard(t)};
 
-/* ---------- background particles ---------- */
+/* ---------- iPhone Web-App: Rand unten fixen ---------- */
+function fixViewport(){
+  const sa=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+  const safeTop=parseFloat(getComputedStyle($('#probe')).paddingTop)||0;
+  const portrait=innerHeight>innerWidth;
+  // iOS-Bug: Seite ist um die Statusleisten-Höhe zu kurz → Leiste unten sitzt dann direkt am sichtbaren Rand
+  const gap=screen.height-innerHeight;
+  document.documentElement.classList.toggle('gapfix',sa&&portrait&&safeTop>0&&gap>safeTop*0.6);
+}
+fixViewport();addEventListener('resize',fixViewport);addEventListener('orientationchange',()=>setTimeout(fixViewport,300));
+
+/* ---------- particles ---------- */
 const bg=$('#bgfx'),bx=bg.getContext('2d'),fx=$('#fx'),fxx=fx.getContext('2d');let W,H,DPR;
 function size(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;[bg,fx].forEach(c=>{c.width=W*DPR;c.height=H*DPR});bx.setTransform(DPR,0,0,DPR,0,0);fxx.setTransform(DPR,0,0,DPR,0,0)}
 size();addEventListener('resize',size);
 const COLS=['168,85,247','59,130,246','129,140,248','216,180,254','147,197,253'];
 const motes=Array.from({length:38},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.8+.4,vy:-(Math.random()*.25+.05),vx:(Math.random()-.5)*.12,a:Math.random()*.5+.15,c:COLS[Math.random()*COLS.length|0],p:Math.random()*6.28}));
-let parts=[];
+let parts=[],running=false;
 function pop(x,y,n,speed){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=(Math.random()*.6+.4)*speed/60;parts.push({x,y,vx:Math.cos(a)*s*3,vy:Math.sin(a)*s*3-1,life:1,dec:Math.random()*.015+.012,r:Math.random()*3+1.5,c:COLS[Math.random()*COLS.length|0],sq:Math.random()<.4})}if(!running)loop()}
-let running=false;
 function drawMotes(move){bx.clearRect(0,0,W,H);for(const m of motes){if(move){m.x+=m.vx;m.y+=m.vy;m.p+=.02;if(m.y<-10){m.y=H+10;m.x=Math.random()*W}if(m.x<-10)m.x=W+10;if(m.x>W+10)m.x=-10}const al=m.a*(.6+.4*Math.sin(m.p));bx.beginPath();bx.fillStyle='rgba('+m.c+','+al+')';bx.shadowColor='rgba('+m.c+',.9)';bx.shadowBlur=8;bx.arc(m.x,m.y,m.r,0,6.283);bx.fill()}bx.shadowBlur=0}
-function loop(){running=true;
-  if(!RM)drawMotes(true);
-  fxx.clearRect(0,0,W,H);
-  parts=parts.filter(p=>p.life>0);
-  for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.vx*=.985;p.life-=p.dec;fxx.globalAlpha=Math.max(0,p.life);fxx.fillStyle='rgb('+p.c+')';fxx.shadowColor='rgb('+p.c+')';fxx.shadowBlur=10;if(p.sq){fxx.fillRect(p.x,p.y,p.r*1.6,p.r*1.6)}else{fxx.beginPath();fxx.arc(p.x,p.y,p.r,0,6.283);fxx.fill()}}
-  fxx.globalAlpha=1;fxx.shadowBlur=0;
-  if(RM&&!parts.length){running=false;return}
-  requestAnimationFrame(loop)}
+function loop(){running=true;if(!RM)drawMotes(true);fxx.clearRect(0,0,W,H);parts=parts.filter(p=>p.life>0);
+  for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.vx*=.985;p.life-=p.dec;fxx.globalAlpha=Math.max(0,p.life);fxx.fillStyle='rgb('+p.c+')';fxx.shadowColor='rgb('+p.c+')';fxx.shadowBlur=10;if(p.sq)fxx.fillRect(p.x,p.y,p.r*1.6,p.r*1.6);else{fxx.beginPath();fxx.arc(p.x,p.y,p.r,0,6.283);fxx.fill()}}
+  fxx.globalAlpha=1;fxx.shadowBlur=0;if(RM&&!parts.length){running=false;return}requestAnimationFrame(loop)}
 if(RM)drawMotes(false);loop();
 
 /* ---------- home screen icon ---------- */
@@ -487,7 +571,7 @@ setInterval(()=>{if(today()!==lastDay){lastDay=today();render()}},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastDay=today();render()}});
 
 /* ---------- start ---------- */
-if(!S)showOnboard();else{S.log=S.log||{};render()}
+if(!cur()){const any=ORDER.find(x=>S.ch[x]);if(any){S.active=any;save();render()}else showOnboard('push')}else render();
 })();
 </script>
 </body>
