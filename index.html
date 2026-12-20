@@ -32,19 +32,24 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 .b2{width:260px;height:260px;background:#3B82F6;filter:blur(110px);opacity:.38;right:-80px;bottom:140px}
 .b3{width:200px;height:200px;background:#6366F1;filter:blur(100px);opacity:.25;left:-70px;bottom:20px}
 
-#app{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column}
-.topfade{position:fixed;left:0;right:0;top:0;height:calc(var(--safe-t) + 14px);background:linear-gradient(#050407 55%,rgba(5,4,7,0));z-index:6;pointer-events:none}
-.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(var(--safe-t) + 16px) 20px calc(var(--safe-b) + 110px)}
+#app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;overflow:hidden}
+.topfade{position:absolute;left:0;right:0;top:0;height:calc(var(--safe-t) + 14px);background:linear-gradient(#050407 55%,rgba(5,4,7,0));z-index:6;pointer-events:none}
+.scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(var(--safe-t) + 14px) 20px 24px}
 .scroll::-webkit-scrollbar{display:none}
 .view{display:none;flex-direction:column;gap:16px;max-width:480px;margin:0 auto}
 .view.active{display:flex;animation:fadeUp .35s ease both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 .top{display:flex;justify-content:space-between;align-items:center}
-.switcher{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px 0 6px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:16px;font-weight:900}
-.switcher .ico{width:32px;height:32px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center}
-.switcher .chev{transition:transform .25s}
-.switcher.open .chev{transform:rotate(180deg)}
+
+.seg{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:5px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid var(--line);max-width:480px;margin:0 auto 16px}
+.segThumb{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:17px;background:var(--grad);box-shadow:0 0 18px rgba(99,102,241,.55);transition:transform .35s cubic-bezier(.2,.9,.2,1.1)}
+.seg[data-a=pull] .segThumb{transform:translateX(100%)}
+.segBtn{position:relative;z-index:1;height:50px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:900;color:var(--muted);transition:color .2s}
+.segBtn.on{color:#fff}
+.segBtn svg{stroke:currentColor}
+.badge{font-size:11px;font-weight:900;color:#0B1530;background:#93C5FD;padding:3px 7px;border-radius:999px;box-shadow:0 0 10px rgba(147,197,253,.7)}
+.headRow{display:flex;justify-content:space-between;align-items:center}
 .pill{display:flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #8B5CF6;box-shadow:0 0 18px rgba(139,92,246,.45),inset 0 0 12px rgba(59,130,246,.15);font-weight:900;font-size:16px}
 .head h1{margin:0;font-size:34px;font-weight:900;letter-spacing:-.5px;line-height:1.1}
 .head small{display:block;font-size:15px;font-weight:700;color:var(--lila);margin-top:2px}
@@ -124,35 +129,19 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 .danger{width:100%;height:54px;border-radius:18px;border:1px solid rgba(248,113,113,.5);color:#FCA5A5;font-size:16px;font-weight:900;background:rgba(248,113,113,.06)}
 .tip{font-size:13px;font-weight:700;color:var(--muted);text-align:center;line-height:1.5;padding:0 10px}
 
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--safe-b) + 12px);z-index:10;width:calc(100% - 40px);max-width:440px;height:68px;border-radius:26px;background:rgba(14,11,24,.85);border:1px solid var(--line);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;justify-content:space-around;align-items:center}
+nav{position:relative;flex-shrink:0;z-index:10;width:calc(100% - 40px);max-width:440px;margin:0 auto calc(var(--safe-b) + 10px);height:68px;border-radius:26px;background:rgba(14,11,24,.85);border:1px solid var(--line);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;justify-content:space-around;align-items:center}
 nav button{width:60px;height:46px;border-radius:16px;display:flex;align-items:center;justify-content:center;transition:background .2s,box-shadow .2s}
 nav button svg{stroke:var(--muted)}
 nav button.on{background:var(--grad);box-shadow:0 0 16px rgba(99,102,241,.55)}
 nav button.on svg{stroke:#fff}
-html.gapfix nav{bottom:8px}
-html.gapfix .scroll{padding-bottom:96px}
+html.gapfix nav{margin-bottom:8px}
 
-#toast{position:fixed;left:50%;top:calc(var(--safe-t) + 12px);transform:translate(-50%,-160%);z-index:80;padding:14px 20px;border-radius:20px;background:rgba(14,11,24,.94);border:1px solid rgba(147,197,253,.5);box-shadow:0 0 30px rgba(99,102,241,.5);font-weight:900;font-size:16px;transition:transform .45s cubic-bezier(.2,.9,.2,1.2);white-space:nowrap}
+#toast{position:absolute;left:50%;top:calc(var(--safe-t) + 12px);transform:translate(-50%,-160%);z-index:80;padding:14px 20px;border-radius:20px;background:rgba(14,11,24,.94);border:1px solid rgba(147,197,253,.5);box-shadow:0 0 30px rgba(99,102,241,.5);font-weight:900;font-size:16px;transition:transform .45s cubic-bezier(.2,.9,.2,1.2);white-space:nowrap}
 #toast.show{transform:translate(-50%,0)}
 
-/* challenge sheet */
-#sheetWrap{position:fixed;inset:0;z-index:30;display:none}
-#sheetWrap.show{display:block}
-#sheetBg{position:absolute;inset:0;background:rgba(5,4,7,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:fadeIn .2s ease both}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-#sheet{position:absolute;left:16px;right:16px;top:calc(var(--safe-t) + 68px);max-width:448px;margin:0 auto;background:rgba(16,12,28,.95);border:1px solid var(--line);border-radius:28px;padding:10px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(124,58,237,.25);animation:drop .28s cubic-bezier(.2,.9,.2,1.1) both;transform-origin:top left}
-@keyframes drop{from{opacity:0;transform:translateY(-12px) scale(.96)}to{opacity:1;transform:none}}
-.chRow{width:100%;display:flex;align-items:center;gap:14px;padding:12px;border-radius:20px;text-align:left}
-.chRow.on{background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.45)}
-.chRow .ico{width:50px;height:50px;border-radius:16px;background:var(--grad);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 16px rgba(99,102,241,.45)}
-.chRow .ico.off{background:rgba(255,255,255,.07);box-shadow:none;border:1px dashed rgba(255,255,255,.25)}
-.chRow .t{flex:1;min-width:0}
-.chRow .t b{display:block;font-size:17px;font-weight:900}
-.chRow .t span{font-size:13px;font-weight:700;color:var(--muted)}
-.chRow .add{font-size:13px;font-weight:900;color:var(--sky);padding:6px 10px;border-radius:999px;border:1px solid rgba(147,197,253,.45)}
 
 /* onboarding + modal */
-.overlay{position:fixed;inset:0;z-index:40;display:none;background:rgba(5,4,7,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.overlay{position:absolute;inset:0;z-index:40;display:none;background:rgba(5,4,7,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .overlay.show{display:flex}
 #onboard{background:radial-gradient(circle at 25% 12%,rgba(168,85,247,.38),transparent 55%),radial-gradient(circle at 95% 85%,rgba(59,130,246,.32),transparent 50%),#050407;backdrop-filter:none;-webkit-backdrop-filter:none;flex-direction:column;overflow-y:auto;padding:calc(var(--safe-t) + 24px) 24px calc(var(--safe-b) + 24px)}
 html.gapfix #onboard{padding-bottom:20px}
@@ -174,8 +163,19 @@ html.gapfix #onboard{padding-bottom:20px}
 .modal h3{margin:0;font-size:21px;font-weight:900}
 .modal p{margin:0;font-size:15px;font-weight:700;color:var(--muted);line-height:1.45}
 .modal .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#upd{position:absolute;left:12px;right:12px;top:calc(var(--safe-t) + 10px);z-index:90;max-width:460px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:22px;background:rgba(14,11,24,.95);border:1px solid rgba(147,197,253,.55);box-shadow:0 10px 40px rgba(0,0,0,.5),0 0 30px rgba(99,102,241,.5);transform:translateY(-170%);transition:transform .55s cubic-bezier(.2,.9,.2,1.15)}
+#upd.show{transform:none}
+#upd .ui{width:42px;height:42px;border-radius:14px;background:var(--grad);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 16px rgba(99,102,241,.6)}
+#upd .ut{flex:1;min-width:0}
+#upd .ut b{display:block;font-size:16px;font-weight:900}
+#upd .ut span{font-size:12px;font-weight:700;color:var(--muted)}
+#upd button{height:44px;padding:0 16px;border-radius:14px;background:var(--grad);font-size:15px;font-weight:900;flex-shrink:0}
+.verRow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.verRow b{display:block;font-size:16px;font-weight:900}
+.verRow span{font-size:13px;font-weight:700;color:var(--muted)}
+.verRow button{height:44px;padding:0 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(139,92,246,.45);font-size:15px;font-weight:900;flex-shrink:0}
 #probe{position:fixed;top:0;left:0;width:0;height:0;padding-top:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none}
-@media (prefers-reduced-motion: reduce){.view.active,.obStep.active,#sheet,#sheetBg{animation:none}#ringArc{transition:none}}
+@media (prefers-reduced-motion: reduce){.view.active,.obStep.active{animation:none}.segThumb{transition:none}#ringArc{transition:none}}
 </style>
 </head>
 <body>
@@ -186,19 +186,20 @@ html.gapfix #onboard{padding-bottom:20px}
 <div id="app">
   <div class="topfade"></div>
   <div class="scroll" id="scroller">
+    <div class="seg" id="seg" data-a="push">
+      <span class="segThumb"></span>
+      <button class="segBtn on" data-t="push"><span class="segIco" data-i="push"></span>Liegestütze</button>
+      <button class="segBtn" data-t="pull"><span class="segIco" data-i="pull"></span>Klimmzüge<span class="badge" id="pullBadge">Neu</span></button>
+    </div>
     <!-- HOME -->
     <section class="view active" id="v-home">
-      <div class="top">
-        <button class="switcher" id="switchBtn" aria-label="Challenge wechseln">
-          <span class="ico" id="swIco"></span><span id="swName">Liegestütze</span>
-          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B6B1CF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
+      <div class="headRow">
+        <div class="head"><h1 id="dayTitle">Tag 1</h1><small id="daySub">+1 pro Tag</small></div>
         <div class="pill" aria-label="Streak">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>
           <span id="streakPill">0</span>
         </div>
       </div>
-      <div class="head"><h1 id="dayTitle">Tag 1</h1><small id="daySub">+1 pro Tag</small></div>
 
       <div class="card hero">
         <button class="ringBtn" id="ringBtn" aria-label="Eine Wiederholung zählen">
@@ -269,6 +270,10 @@ html.gapfix #onboard{padding-bottom:20px}
       <div class="card">
         <div class="toggleRow"><span>Klick-Sound</span><button class="switch" id="soundSw" aria-label="Klick-Sound an oder aus"></button></div>
       </div>
+      <div class="card verRow">
+        <div><b id="verLabel">Version</b><span id="updStatus">Sucht automatisch nach Updates</span></div>
+        <button id="updCheck">Prüfen</button>
+      </div>
       <button class="danger" id="resetBtn">Challenge neu starten</button>
       <div class="tip">Als App nutzen: In Safari auf <b>Teilen</b> → <b>Zum Home-Bildschirm</b> tippen.</div>
     </section>
@@ -279,11 +284,6 @@ html.gapfix #onboard{padding-bottom:20px}
     <button data-v="hist" aria-label="Verlauf"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
     <button data-v="set" aria-label="Einstellungen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </nav>
-</div>
-
-<!-- CHALLENGE SWITCHER -->
-<div id="sheetWrap"><div id="sheetBg"></div><div id="sheet" role="dialog" aria-label="Challenges"></div></div>
-
 <!-- ONBOARDING -->
 <div class="overlay" id="onboard">
   <button class="obClose" id="obClose" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -328,6 +328,14 @@ html.gapfix #onboard{padding-bottom:20px}
 </div>
 
 <div id="toast"></div>
+<div id="upd" role="status" aria-live="polite">
+  <div class="ui"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
+  <div class="ut"><b>Update verfügbar</b><span id="updVer">Neue Version</span></div>
+  <button id="updBtn">Aktualisieren</button>
+</div>
+</div>
+
+
 <canvas id="fx"></canvas>
 
 <script>
@@ -394,11 +402,10 @@ const blip=()=>tone(620+Math.random()*80,.07,0,.14);
 const fanfare=()=>{tone(523,.18,0);tone(659,.18,.1);tone(784,.22,.2);tone(1046,.35,.32,.12)};
 
 /* ---------- render ---------- */
-function render(){if(!cur())return;renderHome();renderHist();renderSet()}
+function render(){if(!cur())return;renderSeg();renderHome();renderHist();renderSet()}
 function renderHome(){
   const t=T(),c=cur(),D=DEFS[t],d=today(),g=target(t,c,d),n=count(c,d),done=n>=g;
-  $('#swIco').innerHTML=ICON[t](18);$('#swName').textContent=D.name;
-  if(D.mode==='week'){$('#dayTitle').textContent='Woche '+weekNum(c,d);$('#daySub').textContent='Tag '+dayNum(c,d)+' · jeden Tag '+g+' '+unit(g,t)}
+    if(D.mode==='week'){$('#dayTitle').textContent='Woche '+weekNum(c,d);$('#daySub').textContent='Tag '+dayNum(c,d)+' · jeden Tag '+g+' '+unit(g,t)}
   else{$('#dayTitle').textContent='Tag '+dayNum(c,d);$('#daySub').textContent='+'+c.inc+' '+unit(c.inc,t)+' pro Tag'}
   $('#count').textContent=n;$('#of').textContent='von '+g;
   $('#ringArc').style.strokeDashoffset=C*(1-Math.min(1,g?n/g:0));
@@ -479,21 +486,14 @@ let toastT;function toast(msg){const el=$('#toast');el.textContent=msg;el.classL
 function goView(v){$$('nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));$$('.view').forEach(x=>x.classList.remove('active'));$('#v-'+v).classList.add('active');$('#scroller').scrollTop=0}
 $$('nav button').forEach(b=>b.onclick=()=>{goView(b.dataset.v);render()});
 
-/* ---------- challenge switcher ---------- */
-function openSheet(){
-  const td=today();
-  $('#sheet').innerHTML=ORDER.map(t=>{const c=S.ch[t],D=DEFS[t];let sub,right='';
-    if(c){const g=target(t,c,td),n=count(c,td);sub=(D.mode==='week'?'Woche '+weekNum(c,td)+' · ':'Tag '+dayNum(c,td)+' · ')+'heute '+n+'/'+g+(isDone(t,c,td)?' · geschafft':'');
-      if(t===T())right='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>'}
-    else{sub=D.mode==='week'?'Jede Woche +1 · noch nicht eingerichtet':'Jeden Tag mehr · noch nicht eingerichtet';right='<span class="add">Einrichten</span>'}
-    return '<button class="chRow'+(c&&t===T()?' on':'')+'" data-t="'+t+'"><span class="ico'+(c?'':' off')+'">'+ICON[t](26)+'</span><span class="t"><b>'+D.name+'</b><span>'+sub+'</span></span>'+right+'</button>'}).join('');
-  $$('#sheet .chRow').forEach(b=>b.onclick=()=>{const t=b.dataset.t;blip();closeSheet();
-    if(S.ch[t]){S.active=t;save();goView('home');render();$('#v-home').classList.remove('active');void $('#v-home').offsetWidth;$('#v-home').classList.add('active')}
-    else showOnboard(t)});
-  $('#sheetWrap').classList.add('show');$('#switchBtn').classList.add('open')}
-function closeSheet(){$('#sheetWrap').classList.remove('show');$('#switchBtn').classList.remove('open')}
-$('#switchBtn').onclick=()=>{blip();$('#sheetWrap').classList.contains('show')?closeSheet():openSheet()};
-$('#sheetBg').onclick=closeSheet;
+/* ---------- challenge tabs oben ---------- */
+$$('.segIco').forEach(e=>e.innerHTML=ICON[e.dataset.i](20,'currentColor'));
+function renderSeg(){$('#seg').dataset.a=T();$$('.segBtn').forEach(b=>b.classList.toggle('on',b.dataset.t===T()));$('#pullBadge').style.display=S.ch.pull?'none':''}
+$$('.segBtn').forEach(b=>b.onclick=()=>{const t=b.dataset.t;blip();
+  if(!S.ch[t]){showOnboard(t);return}
+  if(t===T())return;
+  S.active=t;save();render();
+  const v=document.querySelector('.view.active');v.classList.remove('active');void v.offsetWidth;v.classList.add('active')});
 
 /* ---------- onboarding (pro Challenge) ---------- */
 const ob={type:'push',start:0,inc:1,step:0};
@@ -564,6 +564,35 @@ try{const c=document.createElement('canvas');c.width=c.height=180;const g=c.getC
   const lg=g.createLinearGradient(30,30,150,150);lg.addColorStop(0,'#A855F7');lg.addColorStop(1,'#3B82F6');g.strokeStyle=lg;g.shadowColor='#8B5CF6';g.shadowBlur=14;g.beginPath();g.arc(90,90,56,-Math.PI/2,Math.PI*.9);g.stroke();g.shadowBlur=0;
   g.strokeStyle='#fff';g.lineWidth=11;g.beginPath();g.moveTo(72,90);g.lineTo(108,90);g.moveTo(90,72);g.lineTo(90,108);g.stroke();
   $('#touchIcon').href=c.toDataURL('image/png')}catch(e){}
+
+/* ---------- Update-System (prüft die eigene Datei auf GitHub) ---------- */
+const APP_VERSION='1.3.0';
+const UPDATE_URL='';   // leer = prüft automatisch die eigene index.html (z. B. GitHub Pages). Optional: raw.githubusercontent-Link
+$('#verLabel').textContent='Version '+APP_VERSION;
+const vparts=v=>String(v).split('.').map(n=>parseInt(n,10)||0);
+function isNewer(a,b){const x=vparts(a),y=vparts(b);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false}
+function setUpdStatus(t){$('#updStatus').textContent=t}
+let updBusy=false;
+async function checkUpdate(manual){
+  if(updBusy)return;
+  const src=UPDATE_URL||(/^https?:/.test(location.protocol)?location.origin+location.pathname:'');
+  if(!src){if(manual)setUpdStatus('Geht nur, wenn die App online liegt (GitHub)');return}
+  updBusy=true;if(manual)setUpdStatus('Suche …');
+  try{
+    const r=await fetch(src+(src.indexOf('?')<0?'?':'&')+'_='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw new Error(r.status);
+    const m=(await r.text()).match(/const APP_VERSION='([\d.]+)'/);
+    if(!m)throw new Error('keine Version');
+    if(isNewer(m[1],APP_VERSION)){$('#updVer').textContent='Version '+m[1];$('#upd').classList.add('show');setUpdStatus('Update '+m[1]+' gefunden')}
+    else if(manual)setUpdStatus('Du hast die neueste Version');
+  }catch(e){if(manual)setUpdStatus('Prüfen gerade nicht möglich')}
+  updBusy=false}
+$('#updBtn').onclick=()=>{$('#updBtn').textContent='Lädt …';location.replace(location.pathname+'?u='+Date.now()+location.hash)};
+$('#updCheck').onclick=()=>{blip();checkUpdate(true)};
+setTimeout(()=>checkUpdate(false),1500);
+setInterval(()=>checkUpdate(false),5*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false)});
+if(/[?&]u=\d/.test(location.search)){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
 
 /* ---------- day change ---------- */
 let lastDay=today();
