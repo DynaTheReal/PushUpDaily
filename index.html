@@ -345,7 +345,7 @@ html.gapfix #onboard{padding-bottom:20px}
   <div class="modal">
     <h3 id="bkTitle">Backup einfügen</h3>
     <p id="bkText">Füge hier deinen Backup-Code ein.</p>
-    <textarea class="codeBox" id="bkCode" spellcheck="false" autocomplete="off" aria-label="Backup-Code"></textarea>
+    <textarea class="codeBox" id="bkCode" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="Backup-Code"></textarea>
     <div class="two"><button class="btn ghost" id="bkCancel">Abbrechen</button><button class="btn main" id="bkApply">Wiederherstellen</button></div>
   </div>
 </div>
@@ -588,7 +588,7 @@ try{const c=document.createElement('canvas');c.width=c.height=180;const g=c.getC
   $('#touchIcon').href=c.toDataURL('image/png')}catch(e){}
 
 /* ---------- Update-System (prüft die eigene Datei auf GitHub) ---------- */
-const APP_VERSION='1.4.1';
+const APP_VERSION='1.4.2';
 const UPDATE_URL='';   // leer = prüft automatisch die eigene index.html (z. B. GitHub Pages). Optional: raw.githubusercontent-Link
 $('#verLabel').textContent='Version '+APP_VERSION;
 const vparts=v=>String(v).split('.').map(n=>parseInt(n,10)||0);
@@ -619,7 +619,7 @@ if(/[?&]u=\d/.test(location.search)){try{history.replaceState(null,'',location.p
 /* ---------- Daten schützen + Backup ---------- */
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 const enc=o=>'PUD1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
-function dec(t){t=String(t).replace(/\s+/g,'');const i=t.indexOf('PUD1:');if(i<0)throw 0;let b=t.slice(i+5).replace(/[^A-Za-z0-9+/=]/g,'');while(b.length%4)b+='=';const o=JSON.parse(decodeURIComponent(escape(atob(b))));if(!o||typeof o.ch!=='object')throw 0;return o}
+function dec(t){t=String(t).replace(/\s+/g,'');const i=t.search(/pud1:/i);if(i<0)throw 0;let b=t.slice(i+5).replace(/[^A-Za-z0-9+/=]/g,'');while(b.length%4)b+='=';const o=JSON.parse(decodeURIComponent(escape(atob(b))));if(!o||typeof o.ch!=='object')throw 0;return o}
 function openBk(mode,code){
   $('#bkTitle').textContent=mode==='copy'?'Dein Backup-Code':'Backup einfügen';
   $('#bkText').textContent=mode==='copy'?'Kopieren ging nicht automatisch – markiere den Code und kopiere ihn selbst.':'Füge hier deinen Backup-Code ein.';
@@ -636,7 +636,7 @@ function applyBk(silent){try{const o=dec($('#bkCode').value);S=o;S.ch=S.ch||{};i
 $('#bkApply').addEventListener('click',()=>applyBk(false));
 $('#bkApply').addEventListener('touchend',e=>{e.preventDefault();applyBk(false)});
 // Code eingefügt → sofort automatisch übernehmen
-$('#bkCode').addEventListener('input',()=>{if($('#bkCode').value.indexOf('PUD1:')>=0&&$('#bkModal').classList.contains('show'))setTimeout(()=>applyBk(true),250)});
+$('#bkCode').addEventListener('input',()=>{if(/pud1:/i.test($('#bkCode').value)&&$('#bkModal').classList.contains('show'))setTimeout(()=>applyBk(true),250)});
 
 /* ---------- Beta (5× auf die Version tippen) ---------- */
 function showBeta(){$('#betaCard').style.display=S.beta?'':'none'}
